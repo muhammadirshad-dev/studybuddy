@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The only address this page may contact is Ollama on your own computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://127.0.0.1:11434; base-uri 'none'; form-action 'none'">
+  <title>StudyBuddy: understand a textbook passage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>StudyBuddy</h1>
+    <p class="lead">Stuck on a textbook passage? Break it down, find the key words, then explain it back.</p>
+    <p class="private">Works offline. Your text is not uploaded or saved.</p>
+
+    <label for="passage">Paste the passage</label>
+    <textarea id="passage" rows="10"></textarea>
+
+    <p><button id="read" type="button">Break it down</button> <button id="example" type="button" class="plain">Try an example</button></p>
+    <p id="status" role="status"></p>
+
+    <section id="result" hidden>
+      <h2>Key words</h2>
+      <p>Look these up in your book's glossary.</p>
+      <ul id="words"></ul>
+      <h2 id="swaps-title">Everyday meanings</h2>
+      <ul id="swaps"></ul>
+
+      <h2>One sentence at a time</h2>
+      <ol id="sentences"></ol>
+
+      <h2>Now you explain it</h2>
+      <label for="mine">Cover the passage and write what it says in your own words</label>
+      <textarea id="mine" rows="5"></textarea>
+      <p><button id="check" type="button">Check key words</button></p>
+      <p id="feedback" role="status"></p>
+    </section>
+
+    <details>
+      <summary>Optional: simpler explanation from a local AI model</summary>
+      <p>Needs <a href="https://ollama.com" rel="noreferrer">Ollama</a> and a text model on this computer. See the README.</p>
+      <p><button id="connect" type="button">Find my models</button></p>
+      <p><label for="model">Text model</label> <select id="model" disabled></select></p>
+      <p><label for="level">Explain it for</label>
+        <select id="level">
+          <option value="child">A child of about 11</option>
+          <option value="teen" selected>A student of about 15</option>
+          <option value="adult">An adult new to the subject</option>
+        </select></p>
+      <p><button id="ask" type="button" disabled>Explain</button> <button id="stop" type="button" class="plain" hidden>Stop</button></p>
+      <p id="ai-status" role="status"></p>
+      <div id="explanations"></div>
+    </details>
+
+    <p class="note">An AI explanation can be wrong or leave things out. Your textbook and teacher are the authority.</p>
+    <noscript><p>StudyBuddy needs JavaScript to work.</p></noscript>
+  </main>
+  <script src="study.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
